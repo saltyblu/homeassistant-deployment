@@ -42,3 +42,21 @@ spec:
   update:
     path: ./k8s
     strategy: Setters
+---
+# Watch-only policy: no "$imagepolicy" setter marker points at it, so it never
+# changes a deployment. It resolves only once a stable new major exists; the
+# flux-system Alert "image-next-major" then pushes a notification via Home
+# Assistant (see knowledge-base roadmap/Image-Update-Plan.md). After a major
+# upgrade, raise both this range and the real policy's range by one.
+apiVersion: image.toolkit.fluxcd.io/v1
+kind: ImagePolicy
+metadata:
+  name: mosquitto-next-major
+  labels:
+    image-watch: next-major
+spec:
+  imageRepositoryRef:
+    name: mosquitto
+  policy:
+    semver:
+      range: ">=3.0.0"
