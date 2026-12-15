@@ -16,7 +16,6 @@ spec:
         app: homeassistant
     spec:
       volumes:
-        - name: matter
         - name: ha-storage
           hostPath:
             path: "/data/homeassistant/storage"

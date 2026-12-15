@@ -3,7 +3,6 @@ namespace: homeassistant
 
 resources:
   - ../../homeassistant
-  - ../../matter
   - ../../mosquitto
   - ../../zigbee2mqtt
   - ../../govee2mqtt
