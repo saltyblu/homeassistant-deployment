@@ -14,8 +14,8 @@ spec:
     metadata:
       labels:
         app: mosquitto
-      #annotations:
-      #  container.apparmor.security.beta.kubernetes.io/matter: unconfined
+        #annotations:
+        #  container.apparmor.security.beta.kubernetes.io/matter: unconfined
     spec:
       #hostNetwork: true
       volumes:
@@ -28,7 +28,7 @@ spec:
             path: "/data/homeassistant/mosquitto/config"
             type: Directory
       containers:
-        - image: eclipse-mosquitto:2.0.20 # {"$imagepolicy": "homeassistant:mosquitto"}
+        - image: eclipse-mosquitto:2.0.23 # {"$imagepolicy": "homeassistant:mosquitto"}
           name: mosquitto
           volumeMounts:
             - name: mosquitto-data
@@ -41,6 +41,6 @@ spec:
             - name: mqtt
               containerPort: 1883
               protocol: TCP
-          #ports:
-          #- containerPort: 1883
-          #- containerPort: 9001
+              #ports:
+              #- containerPort: 1883
+              #- containerPort: 9001
