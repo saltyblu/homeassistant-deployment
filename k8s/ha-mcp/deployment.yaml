@@ -1,4 +1,3 @@
----
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -17,7 +16,7 @@ spec:
         app: ha-mcp
     spec:
       containers:
-        - image: ghcr.io/homeassistant-ai/ha-mcp:7.14.2 # {"$imagepolicy": "homeassistant:ha-mcp"}
+        - image: ghcr.io/homeassistant-ai/ha-mcp:9.5.0 # {"$imagepolicy": "homeassistant:ha-mcp"}
           name: ha-mcp
           # Image's default CMD runs stdio mode (fastmcp.json) - the
           # ha-mcp-web console script (ha_mcp.__main__:main_web) is what
