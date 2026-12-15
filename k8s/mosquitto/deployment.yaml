@@ -28,7 +28,7 @@ spec:
             path: "/data/homeassistant/mosquitto/config"
             type: Directory
       containers:
-        - image: eclipse-mosquitto:2.0.23 # {"$imagepolicy": "homeassistant:mosquitto"}
+        - image: eclipse-mosquitto:2.1.4-alpine # {"$imagepolicy": "homeassistant:mosquitto"}
           name: mosquitto
           volumeMounts:
             - name: mosquitto-data
