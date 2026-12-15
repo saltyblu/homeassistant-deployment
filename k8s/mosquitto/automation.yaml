@@ -14,6 +14,12 @@ metadata:
 spec:
   imageRepositoryRef:
     name: mosquitto
+  filterTags:
+    # Since 2.1 eclipse-mosquitto publishes only "<x.y.z>-alpine" tags (plain
+    # x.y.z stops at 2.0.x). Semver treats "-alpine" as a prerelease and skips
+    # it, so match the -alpine tags and compare on the bare version.
+    pattern: '^(?P<v>\d+\.\d+\.\d+)-alpine$'
+    extract: '$v'
   policy:
     semver:
       range: 2.x.x
@@ -57,6 +63,12 @@ metadata:
 spec:
   imageRepositoryRef:
     name: mosquitto
+  filterTags:
+    # Since 2.1 eclipse-mosquitto publishes only "<x.y.z>-alpine" tags (plain
+    # x.y.z stops at 2.0.x). Semver treats "-alpine" as a prerelease and skips
+    # it, so match the -alpine tags and compare on the bare version.
+    pattern: '^(?P<v>\d+\.\d+\.\d+)-alpine$'
+    extract: '$v'
   policy:
     semver:
       range: ">=3.0.0"
