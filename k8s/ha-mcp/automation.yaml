@@ -16,7 +16,7 @@ spec:
     name: ha-mcp
   policy:
     semver:
-      range: 7.x.x
+      range: 9.x.x
 ---
 apiVersion: image.toolkit.fluxcd.io/v1
 kind: ImageUpdateAutomation
