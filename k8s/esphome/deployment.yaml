@@ -27,7 +27,7 @@ spec:
             path: "/data/homeassistant/esphome"
             type: DirectoryOrCreate
       containers:
-        - image: ghcr.io/esphome/esphome:2026.12.0 # {"$imagepolicy": "homeassistant:esphome"}
+        - image: ghcr.io/esphome/esphome:2026.12.1 # {"$imagepolicy": "homeassistant:esphome"}
           name: esphome
           env:
             - name: TZ
